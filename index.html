@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VaultAssistant · Secure Password Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="hero__eyebrow">Encrypted locally · Zero-knowledge</p>
+          <h1>VaultAssistant</h1>
+          <p class="hero__subtext">
+            Manage every login, card, and authentication code with a modern vault that keeps
+            your digital life organized in customizable categories.
+          </p>
+          <div class="hero__actions">
+            <span class="hero__badge">Trusted · Multi-factor ready</span>
+            <span class="hero__badge hero__badge--accent">Offline-first</span>
+          </div>
+        </div>
+        <div class="hero__panel">
+          <p class="hero__panel-title">Security Snapshot</p>
+          <div class="hero__panel-grid">
+            <div>
+              <p class="hero__panel-label">Vault health</p>
+              <p class="hero__panel-value" id="vaultHealthLabel">—</p>
+            </div>
+            <div>
+              <p class="hero__panel-label">Next review</p>
+              <p class="hero__panel-value">3 days</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="panel panel--categories">
+          <div class="panel__header">
+            <div>
+              <p class="panel__eyebrow">Organize by purpose</p>
+              <h2>Categories</h2>
+            </div>
+            <button class="ghost-btn" id="resetFilterBtn">Show all</button>
+          </div>
+          <ul id="categoryList" class="category-list"></ul>
+
+          <form id="categoryForm" class="category-form">
+            <div class="form-row">
+              <label for="categoryName">Category name</label>
+              <input id="categoryName" required placeholder="Apps & Services" />
+            </div>
+            <div class="form-row">
+              <label for="categoryColor">Accent color</label>
+              <input id="categoryColor" type="color" value="#4d7cfe" />
+            </div>
+            <div class="form-row">
+              <label for="categoryType">Type</label>
+              <select id="categoryType">
+                <option value="apps">Apps</option>
+                <option value="finance">Finance</option>
+                <option value="cards">Cards</option>
+                <option value="auth">Authentication</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <button type="submit" class="primary-btn">Add category</button>
+          </form>
+        </aside>
+
+        <main class="panel panel--vault">
+          <div class="panel__header">
+            <div>
+              <p class="panel__eyebrow">Your personal vault</p>
+              <h2>Credentials</h2>
+            </div>
+            <div class="panel__actions">
+              <input id="searchInput" placeholder="Search by name, user, or site" />
+            </div>
+          </div>
+
+          <section class="summary-grid">
+            <article class="stat-card">
+              <p class="stat-card__label">Total entries</p>
+              <p class="stat-card__value" id="entryCount">0</p>
+              <p class="stat-card__detail">Across all categories</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-card__label">Categories</p>
+              <p class="stat-card__value" id="categoryCount">0</p>
+              <p class="stat-card__detail">Fully customizable</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-card__label">Vault health</p>
+              <p class="stat-card__value" id="healthScore">—</p>
+              <div class="progress">
+                <span id="healthProgress"></span>
+              </div>
+            </article>
+          </section>
+
+          <section class="entry-form">
+            <div class="entry-form__header">
+              <h3>Add a credential</h3>
+              <p>Store logins, cards, or 2FA seeds securely and categorize them.</p>
+            </div>
+            <form id="entryForm">
+              <div class="form-grid">
+                <label>
+                  <span>Title</span>
+                  <input name="title" required placeholder="E.g., Google Workspace" />
+                </label>
+                <label>
+                  <span>Username / Email</span>
+                  <input name="username" required placeholder="john@company.com" />
+                </label>
+              </div>
+              <div class="form-grid">
+                <label>
+                  <span>Password</span>
+                  <div class="password-input">
+                    <input name="password" type="password" required placeholder="••••••••" />
+                    <button type="button" id="generatePassword" class="ghost-btn">Generate</button>
+                  </div>
+                </label>
+                <label>
+                  <span>Category</span>
+                  <select name="category" id="categorySelect" required></select>
+                </label>
+              </div>
+              <div class="form-grid">
+                <label>
+                  <span>URL (optional)</span>
+                  <input name="url" placeholder="https://" />
+                </label>
+                <label>
+                  <span>Notes</span>
+                  <input name="notes" placeholder="Any tips or reminders" />
+                </label>
+              </div>
+              <div class="form-grid">
+                <label>
+                  <span>Type</span>
+                  <select name="entryType">
+                    <option value="login">Login</option>
+                    <option value="card">Card</option>
+                    <option value="auth">2FA / Auth</option>
+                    <option value="secure">Secure Note</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Priority</span>
+                  <select name="priority">
+                    <option value="standard">Standard</option>
+                    <option value="critical">Critical</option>
+                  </select>
+                </label>
+              </div>
+              <button type="submit" class="primary-btn">Save credential</button>
+            </form>
+          </section>
+
+          <section class="entry-list" id="entryList">
+            <h3>Saved credentials</h3>
+            <p class="entry-list__hint">Add a credential to see it here.</p>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="main.js" defer></script>
+  </body>
+</html>
